@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ============================================
+   NUKE.LIFE — Design System
+   Vintage Editorial Journal + Modern Dashboard
+   ============================================ */
+
+@theme {
+  /* ---- Colors ---- */
+  --color-burgundy: #7A1E1E;
+  --color-burgundy-deep: #7A1E1E;
+  --color-burgundy-dark: #5C1518;
+  --color-burgundy-light: #9B3A3A;
+  --color-burgundy-muted: #A85454;
+
+  --color-cream: #F7F1E6;
+  --color-paper: #EFE6D6;
+  --color-beige: #E8DDCA;
+  --color-beige-dark: #D4C8B4;
+
+  --color-text-dark: #2F2723;
+  --color-text-muted: #8A7770;
+  --color-text-light: #B5A89E;
+
+  --color-priority-high: #7A1E1E;
+  --color-priority-medium: #B8860B;
+  --color-priority-low: #4A6B8A;
+
+  --color-surface: #F5EFE3;
+  --color-surface-elevated: #FAF7F0;
+  --color-border: #D4C8B4;
+  --color-border-light: #E8DDCA;
+  --color-divider: #C9BAA7;
+
+  /* ---- Fonts ---- */
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-sans: 'NumberSerif', 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* ---- Spacing ---- */
+  --spacing-section: 3rem;
+  --spacing-card: 1.5rem;
+
+  /* ---- Radii ---- */
+  --radius-card: 6px;
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+
+  /* ---- Shadows ---- */
+  --shadow-navbar: 0 2px 12px rgba(92, 21, 24, 0.08), 0 1px 4px rgba(92, 21, 24, 0.04);
+  --shadow-card: 0 1px 4px rgba(47, 39, 35, 0.06);
+  --shadow-card-hover: 0 2px 8px rgba(47, 39, 35, 0.1);
+}
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ---- Number Font Override ---- */
+@font-face {
+  font-family: 'NumberSerif';
+  src: local('Playfair Display'), local('Georgia'), local('Times New Roman');
+  unicode-range: U+0030-0039, U+002C, U+002E, U+0025; /* 0-9, comma, period, percent */
+}
+
+/* ---- Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-text-dark);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--color-cream);
+  /* Subtle paper texture via CSS */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(239, 230, 214, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(232, 221, 202, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(212, 200, 180, 0.15) 0%, transparent 50%);
+}
+
+/* ---- Typography Utility Classes ---- */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+/* ---- Dashed Divider ---- */
+.divider-dashed {
+  border: none;
+  border-top: 1.5px dashed var(--color-divider);
+}
+
+.full-width-divider {
+  border: none;
+  border-top: 1.5px dashed var(--color-divider);
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.divider-dotted {
+  border: none;
+  border-top: 1.5px dotted var(--color-divider);
+}
+
+/* ---- Section heading ---- */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--color-text-dark);
+  line-height: 1.2;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-beige-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+/* ---- Task checkbox ---- */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-beige-dark);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.task-checkbox:hover {
+  border-color: var(--color-burgundy);
+}
+
+.task-checkbox.checked {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+.task-checkbox.checked svg {
+  opacity: 1;
+}
+
+/* ---- Streak dots ---- */
+.streak-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.streak-dot.filled {
+  background-color: var(--color-burgundy);
+}
+
+.streak-dot.empty {
+  background-color: var(--color-beige-dark);
+}
+
+/* ---- Focus ring ---- */
+*:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 2px;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background-color: rgba(122, 30, 30, 0.15);
+  color: var(--color-text-dark);
+}
+
+/* Remove default Vite styles */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+
