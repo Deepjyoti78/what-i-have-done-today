@@ -1,24 +1,19 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { getProblemBySlug, getTopicBySlug } from '../data/dsaCurriculum';
 import { useApp } from '../store/useStore';
 import type { DSAUserProgress } from '../types';
 
 export default function DsaProblemDetail() {
-  const { topicId, difficulty, problemId } = useParams();
-  const navigate = useNavigate();
+  const { topicId, problemId } = useParams();
   const topic = getTopicBySlug(topicId || '');
   const problem = getProblemBySlug(topicId || '', problemId || '');
   const { state, dispatch } = useApp();
 
   const [activeTab, setActiveTab] = useState('Question');
 
-  if (!topic || !problem) {
-    return <div className="p-8">Problem not found</div>;
-  }
-
-  const progress = state.dsaProgress[problem.id] || { problemId: problem.id, status: 'not_started' };
-  const isSessionActive = state.dsaActiveSession?.problemId === problem.id;
+  const progress = problem ? (state.dsaProgress[problem.id] || { problemId: problem.id, status: 'not_started' }) : null;
+  const isSessionActive = problem ? state.dsaActiveSession?.problemId === problem.id : false;
   
   // Local state for tracking session timer visualization
   const [sessionTime, setSessionTime] = useState(0);
@@ -36,6 +31,10 @@ export default function DsaProblemDetail() {
     }
     return () => clearInterval(interval);
   }, [isSessionActive, state.dsaActiveSession]);
+
+  if (!topic || !problem || !progress) {
+    return <div className="p-8">Problem not found</div>;
+  }
 
   const formatTime = (seconds: number) => {
     const hrs = Math.floor(seconds / 3600);

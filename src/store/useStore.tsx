@@ -183,7 +183,6 @@ function reducer(state: AppState, action: Action): AppState {
     case 'LOAD_STATE':
       return {
         ...action.payload,
-        dsaTopics: action.payload.dsaTopics ?? initialDsaTopics,
       };
 
     default:

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useApp } from '../store/useStore';
-import { dsaCurriculum, getTopicBySlug } from '../data/dsaCurriculum';
+import { dsaCurriculum } from '../data/dsaCurriculum';
 
 export default function Dsa() {
   const { state } = useApp();

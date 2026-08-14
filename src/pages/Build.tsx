@@ -1,5 +1,6 @@
 import { buildProjects } from '../data/buildProjects';
 import type { ProjectStatus } from '../data/buildProjects';
+import type { ReactNode } from 'react';
 
 const statusColors: Record<ProjectStatus, { bg: string; text: string; border: string }> = {
   'Done': { bg: 'rgba(122, 30, 30, 0.08)', text: 'var(--color-burgundy)', border: 'rgba(122, 30, 30, 0.2)' },
@@ -7,7 +8,7 @@ const statusColors: Record<ProjectStatus, { bg: string; text: string; border: st
   'Not started': { bg: 'rgba(138, 119, 112, 0.08)', text: 'var(--color-text-muted)', border: 'rgba(138, 119, 112, 0.2)' },
 };
 
-const statusIcons: Record<ProjectStatus, JSX.Element> = {
+const statusIcons: Record<ProjectStatus, ReactNode> = {
   'Done': (
     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="20 6 9 17 4 12"></polyline>

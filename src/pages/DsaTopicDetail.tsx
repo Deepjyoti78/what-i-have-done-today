@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 export default function DsaTopicDetail() {
-  const navigate = useNavigate();
   const [sessionActive, setSessionActive] = useState(false);
   const [revision, setRevision] = useState('Tomorrow');
   const [activeTab, setActiveTab] = useState('Question');

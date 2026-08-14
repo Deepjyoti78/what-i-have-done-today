@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useApp, getStreak, getWeekDots, getHabitsForDate } from '../store/useStore';
 import { HABIT_CATEGORIES } from '../types';
 import type { HabitCategory } from '../types';
+import type { ReactNode } from 'react';
 
-const categoryIcons: Record<HabitCategory, JSX.Element> = {
+const categoryIcons: Record<HabitCategory, ReactNode> = {
   DSA: (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />

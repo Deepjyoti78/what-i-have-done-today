@@ -1,6 +1,7 @@
 import type { Category } from '../types';
+import type { ReactNode } from 'react';
 
-const categoryIcons: Record<Category, JSX.Element> = {
+const categoryIcons: Record<Category, ReactNode> = {
   DSA: (
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="16 18 22 12 16 6" />

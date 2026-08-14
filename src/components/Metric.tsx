@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
+
 interface MetricProps {
-  icon: JSX.Element;
+  icon: ReactNode;
   label: string;
   value: string;
 }
